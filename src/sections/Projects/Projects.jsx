@@ -1,3 +1,4 @@
+
 import React from 'react';
 import styles from './Projects.module.css';
 
@@ -96,14 +97,22 @@ const Projects = () => {
     {
       id: 6,
       number: "06",
-      title: "FitControl Database",
-      category: "ARQUITECTURA DE DATOS",
+      title: "FORMA Studio",
+      category: "PLATAFORMA WEB · FITNESS Y PILATES",
       description:
-        "Diseño y arquitectura de base de datos para la gestión de gimnasios. Incluye modelado relacional, diagramas entidad-relación y optimización de consultas.",
-      tech: ["MySQL", "SQL", "Database Design"],
-      image: "/assets/fitcontrol-db.webp",
-      github: "https://github.com/CamiloVenesia/FitControl-database",
-      demo: null,
+        "Sitio web desarrollado para presentar las propuestas de entrenamiento y pilates de FORMA Studio. Incluye un catálogo de programas con filtros y páginas individuales, información del gimnasio y un formulario guiado en cinco etapas, con validaciones y envío de solicitudes por correo mediante SMTP.",
+      tech: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "React Router",
+        "Motion",
+        "Nodemailer",
+        "Vitest"
+      ],
+      image: "https://raw.githubusercontent.com/CamiloVenesia/forma-studio/main/public/images/forma-og.jpg",
+      github: "https://github.com/CamiloVenesia/forma-studio",
+      demo: "https://forma-studiofit.vercel.app",
       placeholder: false
     }
   ];
