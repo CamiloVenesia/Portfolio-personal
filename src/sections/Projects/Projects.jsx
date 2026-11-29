@@ -47,23 +47,22 @@ const Projects = () => {
     {
       id: 3,
       number: "03",
-      title: "DeliveryOps",
-      subtitle: "Gestión logística",
-      category: "PLATAFORMA FULL-STACK",
+      title: "FORMA Studio",
+      subtitle: "Fitness y Pilates",
+      category: "PLATAFORMA WEB",
       status: "EN PRODUCCIÓN",
       description:
-        "Plataforma de gestión de entregas y operaciones logísticas. Centraliza pedidos, depósitos y repartidores, con despacho inteligente, seguimiento GPS, comprobantes, estadísticas operativas y planificación visual de rutas.",
+        "Sitio web desarrollado para presentar las propuestas de entrenamiento y pilates de FORMA Studio. Incluye un catálogo de programas con filtros y páginas individuales, información del gimnasio y un formulario guiado en cinco etapas, con validaciones y envío de solicitudes por correo mediante SMTP.",
       features: [
-        "Gestión de pedidos y entregas",
-        "Despacho inteligente de repartidores",
-        "Seguimiento GPS y comprobantes",
-        "Planificación de rutas y métricas"
+        "Catálogo de programas con filtros",
+        "Páginas individuales de entrenamiento",
+        "Información del gimnasio y sus servicios",
+        "Formulario guiado con envío por correo"
       ],
-      tech: ["React", "Node.js", "MongoDB", "JavaScript"],
-      image: "/assets/deliveryops.webp",
-      github: "https://github.com/CamiloVenesia/deliveryops-api",
-      githubWeb: "https://github.com/CamiloVenesia/deliveryops-web",
-      demo: "https://deliveryops.vercel.app"
+      tech: ["React 19", "TypeScript", "Vite", "React Router", "Motion", "Nodemailer", "Vitest"],
+      image: "/assets/forma-studio.webp",
+      github: "https://github.com/CamiloVenesia/forma-studio",
+      demo: "https://forma-studiofit.vercel.app"
     }
   ];
 
@@ -97,22 +96,15 @@ const Projects = () => {
     {
       id: 6,
       number: "06",
-      title: "FORMA Studio",
-      category: "PLATAFORMA WEB · FITNESS Y PILATES",
+      title: "DeliveryOps",
+      category: "PLATAFORMA FULL-STACK",
       description:
-        "Sitio web desarrollado para presentar las propuestas de entrenamiento y pilates de FORMA Studio. Incluye un catálogo de programas con filtros y páginas individuales, información del gimnasio y un formulario guiado en cinco etapas, con validaciones y envío de solicitudes por correo mediante SMTP.",
-      tech: [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "React Router",
-        "Motion",
-        "Nodemailer",
-        "Vitest"
-      ],
-      image: "https://raw.githubusercontent.com/CamiloVenesia/forma-studio/main/public/images/forma-og.jpg",
-      github: "https://github.com/CamiloVenesia/forma-studio",
-      demo: "https://forma-studiofit.vercel.app",
+        "Plataforma de gestión de entregas y operaciones logísticas. Centraliza pedidos, depósitos y repartidores, con despacho inteligente, seguimiento GPS, comprobantes, estadísticas operativas y planificación visual de rutas.",
+      tech: ["React", "Node.js", "MongoDB", "JavaScript"],
+      image: "/assets/deliveryops.webp",
+      github: "https://github.com/CamiloVenesia/deliveryops-api",
+      githubWeb: "https://github.com/CamiloVenesia/deliveryops-web",
+      demo: "https://deliveryops.vercel.app",
       placeholder: false
     }
   ];
@@ -168,7 +160,9 @@ const Projects = () => {
                 </div>
 
                 <div className={styles.imageContainer}>
-                  <img decoding="async" loading="lazy"
+                  <img
+                    decoding="async"
+                    loading="lazy"
                     src={project.image}
                     alt={project.title}
                     onError={handleImageError}
@@ -224,11 +218,7 @@ const Projects = () => {
                       rel="noopener noreferrer"
                       className={styles.secondaryBtn}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.17 1.19A11 11 0 0 1 12 6.04c.98 0 1.96.13 2.88.39 2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z" />
                       </svg>
                       {project.githubWeb ? 'GitHub API' : 'Código'}
@@ -241,11 +231,7 @@ const Projects = () => {
                         rel="noopener noreferrer"
                         className={styles.secondaryBtn}
                       >
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.17 1.19A11 11 0 0 1 12 6.04c.98 0 1.96.13 2.88.39 2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z" />
                         </svg>
                         GitHub Web
@@ -296,7 +282,9 @@ const Projects = () => {
               >
                 <div className={styles.secondaryImage}>
                   {project.image ? (
-                    <img decoding="async" loading="lazy"
+                    <img
+                      decoding="async"
+                      loading="lazy"
                       src={project.image}
                       alt={project.title}
                       onError={handleImageError}
@@ -338,7 +326,17 @@ const Projects = () => {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          GitHub
+                          {project.githubWeb ? 'GitHub API' : 'GitHub'}
+                        </a>
+                      )}
+
+                      {project.githubWeb && (
+                        <a
+                          href={project.githubWeb}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          GitHub Web
                         </a>
                       )}
 
@@ -390,7 +388,18 @@ const Projects = () => {
                           rel="noopener noreferrer"
                           className={styles.secondaryBtn}
                         >
-                          Ver código
+                          {project.githubWeb ? 'GitHub API' : 'Ver código'}
+                        </a>
+                      )}
+
+                      {project.githubWeb && (
+                        <a
+                          href={project.githubWeb}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.secondaryBtn}
+                        >
+                          GitHub Web
                         </a>
                       )}
                     </div>
