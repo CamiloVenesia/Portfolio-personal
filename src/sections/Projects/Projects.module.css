@@ -1,3 +1,4 @@
+
 .projects {
   position: relative;
   padding: 110px 7% 120px;
@@ -341,6 +342,8 @@
   opacity: 0.68;
 }
 
+/* BOTONES DE LOS PROYECTOS */
+
 .actions {
   margin-top: 1.5rem;
   display: flex;
@@ -349,22 +352,28 @@
 
 .primaryBtn,
 .secondaryBtn {
+  position: relative;
+  isolation: isolate;
   min-height: 43px;
   padding: 0 1rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  overflow: hidden;
   border-radius: 9px;
   text-decoration: none;
   font-size: 0.76rem;
   font-weight: 700;
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
+
+/* BOTÓN PRINCIPAL: VER PROYECTO */
 
 .primaryBtn {
   color: #ffffff;
@@ -374,14 +383,23 @@
 
 .primaryBtn svg,
 .secondaryBtn svg {
+  position: relative;
+  z-index: 1;
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
 }
 
-.primaryBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(var(--main-color-rgb), 0.3);
+.primaryBtn svg {
+  color: #ffffff;
+  stroke: #ffffff;
+  animation: arrowRight 1.8s ease-in-out infinite;
 }
+
+/* BOTÓN SECUNDARIO: CÓDIGO Y GITHUB */
 
 .secondaryBtn {
   color: var(--text-color);
@@ -389,10 +407,103 @@
   background: transparent;
 }
 
-.secondaryBtn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(var(--main-color-rgb), 0.35);
-  background: rgba(var(--main-color-rgb), 0.05);
+/* DESTELLO LUMINOSO */
+
+.secondaryBtn::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  opacity: 0;
+  transform: translateX(-115%) skewX(-18deg);
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.13) 50%,
+    transparent 80%
+  );
+  transition:
+    transform 0.65s ease,
+    opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* ILUMINACIÓN INTERIOR */
+
+.secondaryBtn::after {
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  content: "";
+  border-radius: inherit;
+  background: rgba(var(--main-color-rgb), 0.28);
+  opacity: 0;
+  filter: blur(16px);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* INTERACCIONES DE ESCRITORIO */
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryBtn:hover {
+    color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow:
+      0 16px 36px rgba(var(--main-color-rgb), 0.36),
+      0 0 22px rgba(var(--main-color-rgb), 0.16);
+  }
+
+  .primaryBtn:hover svg {
+    color: #ffffff;
+    stroke: #ffffff;
+    animation: none;
+    transform: translateX(4px);
+  }
+
+  .secondaryBtn:hover {
+    color: var(--text-color);
+    transform: translateY(-4px);
+    border-color: rgba(var(--main-color-rgb), 0.8);
+    background: rgba(var(--main-color-rgb), 0.1);
+    box-shadow:
+      0 14px 34px rgba(var(--main-color-rgb), 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .secondaryBtn:hover::before {
+    opacity: 1;
+    transform: translateX(115%) skewX(-18deg);
+  }
+
+  .secondaryBtn:hover::after {
+    opacity: 1;
+  }
+
+  .secondaryBtn:hover svg {
+    transform: scale(1.12) rotate(-3deg);
+  }
+}
+
+/* NAVEGACIÓN POR TECLADO */
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+  outline: 3px solid rgba(var(--main-color-rgb), 0.72);
+  outline-offset: 4px;
+}
+
+/* ANIMACIÓN HORIZONTAL DE LA FLECHA */
+
+@keyframes arrowRight {
+  0%,
+  100% {
+    transform: translateX(-1px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
 }
 
 /* SECUNDARIOS */
@@ -822,5 +933,30 @@
 
   .secondaryCardContent {
     padding: 1.4rem;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryBtn,
+  .secondaryBtn,
+  .primaryBtn svg,
+  .secondaryBtn svg,
+  .secondaryBtn::before,
+  .secondaryBtn::after {
+    transition: none;
+    animation: none;
+  }
+
+  .secondaryBtn::before {
+    display: none;
+  }
+
+  .primaryBtn:hover,
+  .secondaryBtn:hover,
+  .primaryBtn:hover svg,
+  .secondaryBtn:hover svg {
+    transform: none;
   }
 }
